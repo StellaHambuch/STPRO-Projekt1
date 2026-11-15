@@ -24,3 +24,7 @@ Das Programm soll über ein Konsolenmenü bedient werden. Nutzerinnen und Nutzer
 - Keine Abstraktionen, Vererbung, Collections oder sonstigen höheren Java-Features verwenden.
 - Die Kategorien sollen farblich dargestellt werden, sofern dies in der Konsole unterstützt wird.
 - Monatsübersicht, Diagramme und Sparziel-Bereich sollen als einfache Konsolenausgabe umgesetzt werden; ein grafisches Fenster ist nicht erforderlich.
+
+## Vorgehen
+
+Das Projekt wird schrittweise mit Unterstützung generativer KI entwickelt. Alle Prompts und die daraus entstandenen Änderungen sind in [prompts.md](prompts.md) protokolliert. Wie das Programm kompiliert, gestartet und bedient wird, steht in [manual.md](manual.md).
