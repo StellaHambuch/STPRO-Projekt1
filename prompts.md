@@ -50,7 +50,7 @@ Hier wird festgehalten, mit welchen Prompts die KI am Projekt gearbeitet hat und
 
 **Prompt:**
 
-> Ich will heute mein Projekt in STPRO fertig machen. Schau bitte in Moodle unter dem Fach nach, welche Punkte erfüllt sein müssen und welche To-dos ich heute habe. Wir machen ja eh Agentic Programming, da bist du auch der Programmierer.
+> Ich möchte mein Projekt heute fertigstellen. Bitte prüfe im Moodle-Kurs, welche Anforderungen für die finale Abgabe erfüllt sein müssen, und erstelle daraus eine To-do-Liste. Setze anschließend die noch fehlenden Features um.
 
 **Ergebnis:**
 
@@ -64,7 +64,7 @@ Hier wird festgehalten, mit welchen Prompts die KI am Projekt gearbeitet hat und
 
 **Prompt:**
 
-> Muss ich nicht alle Features fertig machen? Ein paar wären schon noch cool.
+> Setze bitte auch die restlichen Features aus features.md um, damit der geplante Projektumfang vollständig ist.
 
 **Ergebnis:**
 
@@ -78,7 +78,7 @@ Hier wird festgehalten, mit welchen Prompts die KI am Projekt gearbeitet hat und
 
 **Prompt:**
 
-> Kannst du noch mein Prompt-Protokoll und die README abgleichen, ob dann alles in allem alles passt, sodass ich wirklich nur noch testen bzw. das Video machen muss?
+> Gleiche bitte README.md, features.md, manual.md und das Prompt-Protokoll mit dem aktuellen Code ab, damit die Dokumentation vollständig ist und nur noch Test und Video fehlen.
 
 **Ergebnis:**
 
@@ -94,7 +94,7 @@ Hier wird festgehalten, mit welchen Prompts die KI am Projekt gearbeitet hat und
 
 **Prompt:**
 
-> Ich hätte gerne noch einen Vorschlag zwecks Budget, das bezieht sich ja auf keine der Kategorien. Kannst du das noch implementieren, dass man das noch festlegen kann pro Kategorie?
+> Das Monatsbudget gilt bisher nur für alle Ausgaben gemeinsam. Ergänze bitte die Möglichkeit, zusätzlich für einzelne Kategorien ein eigenes Budget festzulegen, und kennzeichne das in README und Prompt-Protokoll als nachträgliche Erweiterung.
 
 **Ergebnis:**
 
@@ -110,7 +110,7 @@ Hier wird festgehalten, mit welchen Prompts die KI am Projekt gearbeitet hat und
 
 **Prompt:**
 
-> Bei der Ausgabenzusammenfassung fände ich es auch schön, wenn dabei steht: Budget festgelegt ja/nein und wenn ja, wie viel. Dann eine Warnung beim Eintragen, dass es das Budget überschreitet und um wie viel, aber man kann es trotzdem eintragen. Und dann auch bei der Zusammenfassung ein extra Hinweis „Budget um … € überschritten“. Genauso bei Prompt-Protokoll und README ergänzen.
+> Erweitere bitte die Ansicht „Ausgaben pro Kategorie“: Für jede Kategorie soll angezeigt werden, ob ein Budget festgelegt ist und wie hoch es ist; bei Überschreitung soll der Betrag ausgewiesen werden. Zusätzlich soll beim Eintragen einer Ausgabe eine Warnung erscheinen, wenn dadurch ein Budget überschritten wird. Die Ausgabe soll trotzdem gespeichert werden. Bitte ebenfalls als nachträgliche Erweiterung dokumentieren.
 
 **Ergebnis:**
 
@@ -126,7 +126,7 @@ Hier wird festgehalten, mit welchen Prompts die KI am Projekt gearbeitet hat und
 
 **Prompt:**
 
-> Beim Budgetverbrauch gefallen mir die ### nicht, kann man das noch wegmachen? Auch dokumentieren bitte beim Prompt-Protokoll.
+> Entferne bitte die #-Balken in der Ansicht „Budgetverbrauch“, da sie dort die Übersicht eher stören, und dokumentiere die Änderung im Prompt-Protokoll.
 
 **Ergebnis:**
 
