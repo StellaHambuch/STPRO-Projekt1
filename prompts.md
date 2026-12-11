@@ -117,3 +117,19 @@ Hier wird festgehalten, mit welchen Prompts die KI am Projekt gearbeitet hat und
 - Neues, zusätzliches Feature 19: „Ausgaben pro Kategorie“ (Menü 6) zeigt pro Kategorie und für die Gesamtsumme die Budget-Spalte (`Budget: nein` oder Betrag) und rot, um wie viel ein Budget überschritten ist; neue Hilfsmethode `budgetText`.
 - Neue Methode `warneBeiBudgetUeberschreitung`: Nach dem Speichern einer Ausgabe wird für deren Monat das Kategorie- und das Gesamtbudget geprüft; bei Überschreitung erscheint eine rote Warnung mit Betrag, die Ausgabe bleibt gespeichert.
 - Kompiliert und getestet (Budget unterschritten, Kategorie- und Gesamtbudget überschritten); `features.md` (unter „Nachträgliche Erweiterung“), `README.md` und `manual.md` ergänzt.
+
+---
+
+## 11.12.2026 (6) – nachträgliche Änderung
+
+*Optische Anpassung nach Fertigstellung, auf eigenen Wunsch.*
+
+**Prompt:**
+
+> Beim Budgetverbrauch gefallen mir die ### nicht, kann man das noch wegmachen? Auch dokumentieren bitte beim Prompt-Protokoll.
+
+**Ergebnis:**
+
+- In `zeigeBudgetZeile` die Zeile mit dem `#`-Fortschrittsbalken entfernt: Menü 8 „Budgetverbrauch“ zeigt jetzt nur noch Budget, Ausgegeben mit Prozent und Rest bzw. Überschreitung.
+- Die Balken bei „Ausgaben pro Kategorie“ (Feature 9) und beim Sparfortschritt (Feature 16) bleiben unverändert, die Featureliste stimmt also weiterhin.
+- Kompiliert und getestet; Beispiel in `manual.md` angepasst.

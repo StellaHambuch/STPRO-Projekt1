@@ -219,7 +219,7 @@ Budget für 🎮 Freizeit gespeichert: 60,00 EUR
 ### 8 – Budgetverbrauch anzeigen (implementiert)
 
 Für einen Monat wird zuerst das Gesamtbudget und danach jede Kategorie mit eigenem Budget angezeigt:
-Budget, Ausgaben, verbrauchte Prozent (mit Balken) und Rest. Überschreitungen erscheinen als rote Warnung.
+Budget, Ausgaben, verbrauchte Prozent und Rest. Überschreitungen erscheinen als rote Warnung.
 Ist noch gar kein Budget festgelegt, kommt ein Hinweis auf Menüpunkt 7.
 
 ```
@@ -230,13 +230,11 @@ Monat 11.2026:
 Gesamt
   Budget:          300,00 EUR
   Ausgegeben:      102,50 EUR (34,2 %)
-  [######..............]  34,2 %
   Noch übrig:      197,50 EUR
 Pro Kategorie
 🎮 Freizeit
   Budget:           60,00 EUR
   Ausgegeben:       90,00 EUR (150,0 %)
-  [####################] 150,0 %
   ACHTUNG: Budget um 30,00 EUR überschritten!
 ```
 

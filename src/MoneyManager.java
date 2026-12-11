@@ -431,7 +431,7 @@ public class MoneyManager {
         }
     }
 
-    // Gibt Budget, ausgegebenen Betrag, Prozent mit Balken und Rest bzw. Überschreitung aus
+    // Gibt Budget, ausgegebenen Betrag mit Prozent und Rest bzw. Überschreitung aus (ohne Balken)
     static void zeigeBudgetZeile(double budget, double ausgegeben) {
         double prozent = ausgegeben / budget * 100;
         double rest = budget - ausgegeben;
@@ -439,7 +439,6 @@ public class MoneyManager {
         System.out.println("  Budget:      " + String.format("%10s", formatiereBetrag(budget)) + " EUR");
         System.out.println("  Ausgegeben:  " + String.format("%10s", formatiereBetrag(ausgegeben)) + " EUR ("
                 + String.format("%.1f", prozent) + " %)");
-        System.out.println("  " + fortschrittsbalken(prozent));
         if (rest >= 0) {
             System.out.println(mitFarbe("  Noch übrig:  " + String.format("%10s", formatiereBetrag(rest)) + " EUR", GRUEN));
         } else {
