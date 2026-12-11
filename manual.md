@@ -165,14 +165,87 @@ Monat 11.2026:
   📦 Sonstiges          0,00 EUR  
 ```
 
-### 7 bis 9 – noch nicht implementiert
+### Farben (implementiert)
 
-Monatsbudget festlegen, Budgetverbrauch anzeigen und Sparziele verwalten zeigen nur einen Hinweis:
+Jede Kategorie wird in einer eigenen Farbe angezeigt: Lebensmittel grün, Freizeit magenta,
+Transport blau, Wohnen gelb, Sonstiges türkis. Warnungen erscheinen rot, positive Meldungen grün.
+Das funktioniert im Terminal von IntelliJ, im Windows Terminal und in PowerShell 7.
+Erscheinen stattdessen Zeichen wie `[32m`, in `MoneyManager.java` die Konstante `FARBEN_AN` auf `false` setzen.
+
+### 7 – Monatsbudget festlegen (implementiert)
+
+Man gibt ein Gesamtbudget für einen Monat ein. Es gilt für jeden Monat, bis ein neues festgelegt wird.
 
 ```
 Deine Auswahl: 7
-"Monatsbudget festlegen" ist noch nicht implementiert.
+--- Monatsbudget festlegen ---
+Neues Monatsbudget in EUR: 200
+Monatsbudget gespeichert: 200,00 EUR
 ```
+
+### 8 – Budgetverbrauch anzeigen (implementiert)
+
+Für einen Monat werden Budget, Ausgaben, verbrauchte Prozent (mit Balken) und der Rest angezeigt.
+Ist das Budget überschritten, erscheint eine rote Warnung. Ohne festgelegtes Budget kommt ein Hinweis auf Menüpunkt 7.
+
+```
+Deine Auswahl: 8
+--- Budgetverbrauch ---
+Monat (MM.JJJJ): 11.2026
+Monat 11.2026:
+  Budget:          200,00 EUR
+  Ausgegeben:      102,50 EUR (51,2 %)
+  [##########..........]  51,2 %
+  Noch übrig:       97,50 EUR
+```
+
+### 9 – Sparziele verwalten (implementiert)
+
+Öffnet einen eigenen Menübereich:
+
+```
+----- Sparziele -----
+1 - Neues Sparziel anlegen
+2 - Betrag zu einem Sparziel hinzufügen
+3 - Gesparten Betrag anpassen
+4 - Sparfortschritt anzeigen
+0 - Zurück zum Hauptmenü
+```
+
+**1 – Neues Sparziel anlegen:** Name, Symbol (🚗 Auto, 👗 Kleidung, 🌴 Urlaub, 🏠 Wohnung, 💻 Technik, 🎁 Sonstiges),
+Zielbetrag und bereits gesparter Betrag (0 ist erlaubt).
+
+```
+Deine Auswahl: 1
+--- Neues Sparziel ---
+Name des Ziels (z. B. Auto): Auto
+Symbole:
+  1 - 🚗 Auto
+  ...
+Nummer des Symbols: 1
+Zielbetrag in EUR: 5000
+Bereits gespart in EUR (0 wenn noch nichts): 1200
+Sparziel angelegt: 🚗 Auto (1200,00 von 5000,00 EUR)
+```
+
+**2 – Betrag hinzufügen:** Ziel auswählen und einen Betrag eingeben, der zum Gesparten dazugerechnet wird.
+
+**3 – Gesparten Betrag anpassen:** Ziel auswählen und den gesparten Betrag auf einen neuen Wert setzen.
+
+**4 – Sparfortschritt anzeigen:** Für jedes Ziel gespart, fehlend, Prozent und Balken. Erreichte Ziele werden markiert.
+
+```
+--- Sparfortschritt ---
+🚗 Auto
+   Gespart: 1000,00 von 5000,00 EUR, es fehlen noch 4000,00 EUR
+   [####................]  20,0 %
+🌴 Urlaub
+   Gespart: 900,00 von 800,00 EUR, es fehlen noch 0,00 EUR
+   [####################] 112,5 %
+   ✅ Ziel erreicht!
+```
+
+**0 – Zurück** führt wieder ins Hauptmenü.
 
 ### 0 – Beenden
 

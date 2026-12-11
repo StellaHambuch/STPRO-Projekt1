@@ -57,3 +57,17 @@ Hier wird festgehalten, mit welchen Prompts die KI am Projekt gearbeitet hat und
 - Neuer Record `src/Einnahme.java`; in `MoneyManager.java` die Features 2 (Einnahme eintragen), 3 (Alle Buchungen anzeigen), 4 (Nach Kategorie anzeigen), 5 (Symbole pro Kategorie), 7 (Monatsübersicht), 8 (Ausgaben pro Kategorie) und 9 (Textgrafik mit `#`-Balken) umgesetzt. Daten weiterhin nur in Arrays, keine Collections.
 - Kleine Hilfsmethoden ergänzt (`istImMonat`, `leseMonat`, `balken`, `formatiereBetrag` u. a.), damit jede Methode nur eine Aufgabe hat.
 - Mit `javac` kompiliert und mit Testeingaben inklusive Fehleingaben ausprobiert; `features.md` abgehakt und `manual.md` für alle neuen Menüpunkte ergänzt.
+
+---
+
+## 11.12.2026 (2)
+
+**Prompt:**
+
+> Muss ich nicht alle Features fertig machen? Ein paar wären schon noch cool.
+
+**Ergebnis:**
+
+- Restliche Features umgesetzt: 6 (Kategorien farbig mit ANSI-Codes, abschaltbar über `FARBEN_AN`), 10 und 11 (Monatsbudget und Budgetverbrauch mit Prozent, Balken und Warnung), 12 bis 16 (Sparziele mit neuem Record `src/Sparziel.java`, eigenem Untermenü, Symbolen, Betrag hinzufügen/anpassen und Fortschrittsbalken) sowie 17 (Hauptmenü mit Sparziel-Bereich).
+- `leseBetrag` um eine zweite Variante mit eigener Frage erweitert, bei der auch 0 erlaubt ist; Platzhalter „noch nicht implementiert“ entfernt.
+- Kompiliert und mit Testeingaben (auch ungültigen) durchgespielt; alle 17 Features in `features.md` abgehakt, `manual.md` ergänzt.

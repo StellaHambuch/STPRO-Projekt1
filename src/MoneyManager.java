@@ -28,6 +28,33 @@ public class MoneyManager {
     // Länge des längsten Balkens in der Textgrafik (in Zeichen)
     static final int MAX_BALKEN = 30;
 
+    // Feature 6: ANSI-Farbcodes für die Konsole, gleicher Index wie kategorien.
+    // Die meisten Konsolen (IntelliJ, Windows Terminal, PowerShell 7) verstehen diese Codes.
+    // Zeigt die Konsole stattdessen Zeichen wie [32m an, FARBEN_AN auf false setzen.
+    static final boolean FARBEN_AN = true;
+    static final String RESET = "\u001B[0m";
+    static final String ROT = "\u001B[31m";
+    static final String GRUEN = "\u001B[32m";
+    static String[] farben = {
+            "\u001B[32m", // Lebensmittel: grün
+            "\u001B[35m", // Freizeit: magenta
+            "\u001B[34m", // Transport: blau
+            "\u001B[33m", // Wohnen: gelb
+            "\u001B[36m"  // Sonstiges: türkis
+    };
+
+    // Feature 10: Monatsbudget (0 bedeutet: noch kein Budget festgelegt)
+    static double monatsbudget = 0;
+
+    // Feature 12: Sparziele werden ebenfalls in einem Array gespeichert
+    static final int MAX_SPARZIELE = 20;
+    static Sparziel[] sparziele = new Sparziel[MAX_SPARZIELE];
+    static int anzahlSparziele = 0;
+
+    // Feature 13: Auswahl an Symbolen für Sparziele
+    static String[] zielSymbole = {"🚗", "👗", "🌴", "🏠", "💻", "🎁"};
+    static String[] zielSymbolNamen = {"Auto", "Kleidung", "Urlaub", "Wohnung", "Technik", "Sonstiges"};
+
     // Ein gemeinsamer Scanner für alle Eingaben über die Tastatur
     static Scanner scanner = new Scanner(System.in);
 
@@ -53,11 +80,11 @@ public class MoneyManager {
             } else if (auswahl.equals("6")) {
                 ausgabenProKategorieAnzeigen();
             } else if (auswahl.equals("7")) {
-                nochNichtImplementiert("Monatsbudget festlegen");
+                monatsbudgetFestlegen();
             } else if (auswahl.equals("8")) {
-                nochNichtImplementiert("Budgetverbrauch anzeigen");
+                budgetverbrauchAnzeigen();
             } else if (auswahl.equals("9")) {
-                nochNichtImplementiert("Sparziele verwalten");
+                sparzieleMenue();
             } else if (auswahl.equals("0")) {
                 laeuft = false;
             } else {
@@ -85,10 +112,6 @@ public class MoneyManager {
         System.out.print("Deine Auswahl: ");
     }
 
-    // Platzhalter für Funktionen, die noch programmiert werden
-    static void nochNichtImplementiert(String name) {
-        System.out.println("\"" + name + "\" ist noch nicht implementiert.");
-    }
 
     // Feature 1: Fragt alle Angaben einer Ausgabe ab und speichert sie im Array
     static void ausgabeEintragen() {
@@ -110,7 +133,7 @@ public class MoneyManager {
         ausgaben[anzahlAusgaben] = neueAusgabe;
         anzahlAusgaben++;
 
-        System.out.println("Gespeichert: " + datum + " | " + symbolZuKategorie(kategorie) + " " + kategorie
+        System.out.println("Gespeichert: " + datum + " | " + farbig(symbolZuKategorie(kategorie) + " " + kategorie, kategorie)
                 + " | " + formatiereBetrag(betrag) + " EUR | " + beschreibung);
         System.out.println("Anzahl gespeicherter Ausgaben: " + anzahlAusgaben);
     }
@@ -183,7 +206,7 @@ public class MoneyManager {
         }
 
         if (gefunden == 0) {
-            System.out.println("Keine Ausgaben in der Kategorie " + symbolZuKategorie(kategorie) + " " + kategorie + ".");
+            System.out.println("Keine Ausgaben in der Kategorie " + farbig(symbolZuKategorie(kategorie) + " " + kategorie, kategorie) + ".");
         } else {
             System.out.println(gefunden + " Ausgabe(n), Summe: " + formatiereBetrag(summe) + " EUR");
         }
@@ -204,7 +227,7 @@ public class MoneyManager {
         System.out.println("  Ausgaben:   " + String.format("%10s", formatiereBetrag(summeAusgaben)) + " EUR");
         System.out.println("  Verbleibt:  " + String.format("%10s", formatiereBetrag(rest)) + " EUR");
         if (rest < 0) {
-            System.out.println("  Achtung: In diesem Monat wurde mehr ausgegeben als eingenommen!");
+            System.out.println(mitFarbe("  Achtung: In diesem Monat wurde mehr ausgegeben als eingenommen!", ROT));
         }
     }
 
@@ -240,15 +263,231 @@ public class MoneyManager {
         for (int i = 0; i < kategorien.length; i++) {
             // Balkenlänge im Verhältnis zur größten Summe (Dreisatz)
             int laenge = (int) Math.round(summen[i] / maximum * MAX_BALKEN);
-            System.out.println("  " + symbole[i] + " " + String.format("%-13s", kategorien[i])
-                    + String.format("%10s", formatiereBetrag(summen[i])) + " EUR  " + balken(laenge));
+            System.out.println("  " + farbig(symbole[i] + " " + String.format("%-13s", kategorien[i]), kategorien[i])
+                    + String.format("%10s", formatiereBetrag(summen[i])) + " EUR  " + farbig(balken(laenge), kategorien[i]));
         }
+    }
+
+    // Feature 10: Fragt das Monatsbudget ab und speichert es
+    static void monatsbudgetFestlegen() {
+        System.out.println();
+        System.out.println("--- Monatsbudget festlegen ---");
+        if (monatsbudget > 0) {
+            System.out.println("Aktuelles Budget: " + formatiereBetrag(monatsbudget) + " EUR");
+        }
+        monatsbudget = leseBetrag("Neues Monatsbudget in EUR: ", false);
+        System.out.println("Monatsbudget gespeichert: " + formatiereBetrag(monatsbudget) + " EUR");
+    }
+
+    // Feature 11: Zeigt, wie viel Prozent des Budgets in einem Monat schon ausgegeben wurden
+    static void budgetverbrauchAnzeigen() {
+        System.out.println();
+        System.out.println("--- Budgetverbrauch ---");
+        if (monatsbudget == 0) {
+            System.out.println("Es ist noch kein Monatsbudget festgelegt. Bitte zuerst Menüpunkt 7 wählen.");
+            return;
+        }
+
+        String monat = leseMonat();
+        double ausgegeben = summeAusgabenImMonat(monat);
+        double prozent = ausgegeben / monatsbudget * 100;
+        double rest = monatsbudget - ausgegeben;
+
+        System.out.println("Monat " + monat + ":");
+        System.out.println("  Budget:      " + String.format("%10s", formatiereBetrag(monatsbudget)) + " EUR");
+        System.out.println("  Ausgegeben:  " + String.format("%10s", formatiereBetrag(ausgegeben)) + " EUR ("
+                + String.format("%.1f", prozent) + " %)");
+        System.out.println("  " + fortschrittsbalken(prozent));
+
+        if (rest >= 0) {
+            System.out.println(mitFarbe("  Noch übrig:  " + String.format("%10s", formatiereBetrag(rest)) + " EUR", GRUEN));
+        } else {
+            System.out.println(mitFarbe("  ACHTUNG: Budget um " + formatiereBetrag(-rest) + " EUR überschritten!", ROT));
+        }
+    }
+
+    // Feature 12 und 17: Eigener Menübereich für Sparziele.
+    // Läuft so lange, bis 0 gewählt wird; dann geht es zurück ins Hauptmenü.
+    static void sparzieleMenue() {
+        boolean imMenue = true;
+        while (imMenue) {
+            System.out.println();
+            System.out.println("----- Sparziele -----");
+            System.out.println("1 - Neues Sparziel anlegen");
+            System.out.println("2 - Betrag zu einem Sparziel hinzufügen");
+            System.out.println("3 - Gesparten Betrag anpassen");
+            System.out.println("4 - Sparfortschritt anzeigen");
+            System.out.println("0 - Zurück zum Hauptmenü");
+            System.out.print("Deine Auswahl: ");
+            String auswahl = scanner.nextLine().trim();
+
+            if (auswahl.equals("1")) {
+                sparzielAnlegen();
+            } else if (auswahl.equals("2")) {
+                sparbetragHinzufuegen();
+            } else if (auswahl.equals("3")) {
+                gespartenBetragAnpassen();
+            } else if (auswahl.equals("4")) {
+                sparfortschrittAnzeigen();
+            } else if (auswahl.equals("0")) {
+                imMenue = false;
+            } else {
+                System.out.println("Ungültige Auswahl. Bitte eine Zahl von 0 bis 4 eingeben.");
+            }
+        }
+    }
+
+    // Feature 12 und 13: Neues Sparziel mit Name, Symbol, Zielbetrag und bereits gespartem Betrag
+    static void sparzielAnlegen() {
+        if (anzahlSparziele >= MAX_SPARZIELE) {
+            System.out.println("Speicher voll: Es können keine weiteren Sparziele angelegt werden.");
+            return;
+        }
+
+        System.out.println();
+        System.out.println("--- Neues Sparziel ---");
+        String name = leseText("Name des Ziels (z. B. Auto): ");
+        String symbol = leseZielSymbol();
+        double zielbetrag = leseBetrag("Zielbetrag in EUR: ", false);
+        double gespart = leseBetrag("Bereits gespart in EUR (0 wenn noch nichts): ", true);
+
+        sparziele[anzahlSparziele] = new Sparziel(name, symbol, zielbetrag, gespart);
+        anzahlSparziele++;
+        System.out.println("Sparziel angelegt: " + symbol + " " + name + " ("
+                + formatiereBetrag(gespart) + " von " + formatiereBetrag(zielbetrag) + " EUR)");
+    }
+
+    // Feature 14: Einen weiteren Sparbetrag zu einem Ziel dazurechnen
+    static void sparbetragHinzufuegen() {
+        int index = leseSparziel();
+        if (index == -1) {
+            return;
+        }
+        Sparziel alt = sparziele[index];
+        double betrag = leseBetrag("Wie viel EUR möchtest du hinzufügen? ", false);
+
+        // Record ist unveränderlich: neues Objekt mit erhöhtem Betrag erstellen und ersetzen
+        sparziele[index] = new Sparziel(alt.name(), alt.symbol(), alt.zielbetrag(), alt.gespart() + betrag);
+        zeigeSparziel(sparziele[index]);
+    }
+
+    // Feature 14: Den gesparten Betrag direkt auf einen neuen Wert setzen (z. B. nach einer Abhebung)
+    static void gespartenBetragAnpassen() {
+        int index = leseSparziel();
+        if (index == -1) {
+            return;
+        }
+        Sparziel alt = sparziele[index];
+        double neu = leseBetrag("Neuer gesparter Betrag in EUR: ", true);
+
+        sparziele[index] = new Sparziel(alt.name(), alt.symbol(), alt.zielbetrag(), neu);
+        zeigeSparziel(sparziele[index]);
+    }
+
+    // Feature 15 und 16: Fortschritt aller Sparziele mit Prozent und Balken anzeigen
+    static void sparfortschrittAnzeigen() {
+        System.out.println();
+        System.out.println("--- Sparfortschritt ---");
+        if (anzahlSparziele == 0) {
+            System.out.println("Es wurden noch keine Sparziele angelegt.");
+            return;
+        }
+        for (int i = 0; i < anzahlSparziele; i++) {
+            zeigeSparziel(sparziele[i]);
+        }
+    }
+
+    // Gibt ein Sparziel mit gespartem und fehlendem Betrag, Prozent und Balken aus
+    static void zeigeSparziel(Sparziel z) {
+        double prozent = z.gespart() / z.zielbetrag() * 100;
+        double fehlt = z.zielbetrag() - z.gespart();
+        if (fehlt < 0) {
+            fehlt = 0;
+        }
+
+        System.out.println(z.symbol() + " " + z.name());
+        System.out.println("   Gespart: " + formatiereBetrag(z.gespart()) + " von "
+                + formatiereBetrag(z.zielbetrag()) + " EUR, es fehlen noch " + formatiereBetrag(fehlt) + " EUR");
+        System.out.println("   " + fortschrittsbalken(prozent));
+        if (z.gespart() >= z.zielbetrag()) {
+            System.out.println(mitFarbe("   ✅ Ziel erreicht!", GRUEN));
+        }
+    }
+
+    // Zeigt alle Sparziele nummeriert an und liefert den Index des gewählten Ziels.
+    // Gibt -1 zurück, wenn es noch keine Sparziele gibt.
+    static int leseSparziel() {
+        if (anzahlSparziele == 0) {
+            System.out.println("Es wurden noch keine Sparziele angelegt.");
+            return -1;
+        }
+        while (true) {
+            System.out.println("Sparziele:");
+            for (int i = 0; i < anzahlSparziele; i++) {
+                System.out.println("  " + (i + 1) + " - " + sparziele[i].symbol() + " " + sparziele[i].name());
+            }
+            System.out.print("Nummer des Sparziels: ");
+            String eingabe = scanner.nextLine().trim();
+            for (int i = 0; i < anzahlSparziele; i++) {
+                if (eingabe.equals(String.valueOf(i + 1))) {
+                    return i;
+                }
+            }
+            System.out.println("Ungültige Nummer. Bitte erneut wählen.");
+        }
+    }
+
+    // Feature 13: Lässt ein Symbol für das Sparziel auswählen
+    static String leseZielSymbol() {
+        while (true) {
+            System.out.println("Symbole:");
+            for (int i = 0; i < zielSymbole.length; i++) {
+                System.out.println("  " + (i + 1) + " - " + zielSymbole[i] + " " + zielSymbolNamen[i]);
+            }
+            System.out.print("Nummer des Symbols: ");
+            String eingabe = scanner.nextLine().trim();
+            for (int i = 0; i < zielSymbole.length; i++) {
+                if (eingabe.equals(String.valueOf(i + 1))) {
+                    return zielSymbole[i];
+                }
+            }
+            System.out.println("Ungültige Nummer. Bitte erneut wählen.");
+        }
+    }
+
+    // Baut einen Fortschrittsbalken mit 20 Feldern, z. B. [#########...........]  45,0 %
+    // Über 100 % wird der Balken voll angezeigt, die Prozentzahl bleibt aber echt.
+    static String fortschrittsbalken(double prozent) {
+        int breite = 20;
+        int voll = (int) (prozent / 100 * breite);
+        if (voll > breite) {
+            voll = breite;
+        }
+        String leer = "";
+        for (int i = voll; i < breite; i++) {
+            leer += ".";
+        }
+        return "[" + balken(voll) + leer + "] " + String.format("%5.1f", prozent) + " %";
+    }
+
+    // Feature 6: Färbt einen Text in der Farbe der angegebenen Kategorie
+    static String farbig(String text, String kategorie) {
+        return mitFarbe(text, farben[indexDerKategorie(kategorie)]);
+    }
+
+    // Setzt einen ANSI-Farbcode vor den Text und danach wieder auf Standardfarbe zurück
+    static String mitFarbe(String text, String farbcode) {
+        if (!FARBEN_AN) {
+            return text;
+        }
+        return farbcode + text + RESET;
     }
 
     // Gibt eine Ausgabe in einer Zeile aus
     static void zeigeAusgabe(Ausgabe a) {
-        System.out.println("  " + a.datum() + " | " + symbolZuKategorie(a.kategorie()) + " "
-                + String.format("%-12s", a.kategorie()) + " | "
+        // Erst mit Leerzeichen auffüllen, dann färben, damit die Spalten gerade bleiben
+        System.out.println("  " + a.datum() + " | "
+                + farbig(symbolZuKategorie(a.kategorie()) + " " + String.format("%-12s", a.kategorie()), a.kategorie()) + " | "
                 + String.format("%10s", formatiereBetrag(a.betrag())) + " EUR | " + a.beschreibung());
     }
 
@@ -328,18 +567,28 @@ public class MoneyManager {
         return String.format("%.2f", betrag);
     }
 
-    // Liest einen Betrag größer als 0 ein; fragt so lange nach, bis die Eingabe gültig ist
+    // Liest einen Betrag größer als 0 ein (Standardfrage für Buchungen)
     static double leseBetrag() {
+        return leseBetrag("Betrag in EUR (z. B. 12,50): ", false);
+    }
+
+    // Liest einen Betrag ein; fragt so lange nach, bis die Eingabe gültig ist.
+    // nullErlaubt = true heißt: 0 ist auch gültig (z. B. "noch nichts gespart")
+    static double leseBetrag(String frage, boolean nullErlaubt) {
         while (true) {
-            System.out.print("Betrag in EUR (z. B. 12,50): ");
+            System.out.print(frage);
             // Komma durch Punkt ersetzen, damit auch "12,50" funktioniert
             String eingabe = scanner.nextLine().trim().replace(",", ".");
             try {
                 double betrag = Double.parseDouble(eingabe);
-                if (betrag > 0) {
+                if (betrag > 0 || (nullErlaubt && betrag == 0)) {
                     return betrag;
                 }
-                System.out.println("Der Betrag muss größer als 0 sein.");
+                if (nullErlaubt) {
+                    System.out.println("Der Betrag darf nicht negativ sein.");
+                } else {
+                    System.out.println("Der Betrag muss größer als 0 sein.");
+                }
             } catch (NumberFormatException e) {
                 // Wird ausgelöst, wenn die Eingabe keine Zahl ist
                 System.out.println("Bitte eine gültige Zahl eingeben.");
@@ -352,7 +601,7 @@ public class MoneyManager {
         while (true) {
             System.out.println("Kategorien:");
             for (int i = 0; i < kategorien.length; i++) {
-                System.out.println("  " + (i + 1) + " - " + symbole[i] + " " + kategorien[i]);
+                System.out.println("  " + (i + 1) + " - " + farbig(symbole[i] + " " + kategorien[i], kategorien[i]));
             }
             System.out.print("Nummer der Kategorie: ");
             String eingabe = scanner.nextLine().trim();
