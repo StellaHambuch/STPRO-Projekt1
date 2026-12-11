@@ -85,3 +85,17 @@ Hier wird festgehalten, mit welchen Prompts die KI am Projekt gearbeitet hat und
 - `README.md` vom geplanten auf den fertigen Stand gebracht (Abschnitte „Funktionen“ und „Aufbau“ statt „Geplante Nutzung“).
 - `features.md`, `manual.md` und dieses Protokoll mit dem Code abgeglichen; Schlusssatz in `features.md` und die Startanleitung in `manual.md` aktualisiert.
 - Abgabe-Anforderungen aus Moodle geprüft: mindestens 5 Features fertig und abgehakt, Code kompiliert.
+
+---
+
+## 11.12.2026 (4)
+
+**Prompt:**
+
+> Ich hätte gerne noch einen Vorschlag zwecks Budget, das bezieht sich ja auf keine der Kategorien. Kannst du das noch implementieren, dass man das noch festlegen kann pro Kategorie?
+
+**Ergebnis:**
+
+- Neues Feature 18: Array `kategorieBudgets` (gleicher Index wie `kategorien`); Menüpunkt 7 heißt jetzt „Budget festlegen“ und bietet Gesamtbudget oder Budget pro Kategorie an, mit Hinweis, wenn die Kategorie-Budgets zusammen das Gesamtbudget übersteigen.
+- Menüpunkt 8 zeigt jetzt Gesamtbudget und jede Kategorie mit Budget getrennt an; die Ausgabe einer Budgetzeile steckt in der neuen Methode `zeigeBudgetZeile`, damit sie nicht doppelt programmiert ist.
+- Kompiliert und getestet (Budget setzen, überschreiten, wieder entfernen); `features.md`, `manual.md` und `README.md` ergänzt.

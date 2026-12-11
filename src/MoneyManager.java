@@ -46,6 +46,9 @@ public class MoneyManager {
     // Feature 10: Monatsbudget (0 bedeutet: noch kein Budget festgelegt)
     static double monatsbudget = 0;
 
+    // Feature 18: Budget pro Kategorie, gleicher Index wie kategorien (0 = kein Budget festgelegt)
+    static double[] kategorieBudgets = new double[kategorien.length];
+
     // Feature 12: Sparziele werden ebenfalls in einem Array gespeichert
     static final int MAX_SPARZIELE = 20;
     static Sparziel[] sparziele = new Sparziel[MAX_SPARZIELE];
@@ -105,7 +108,7 @@ public class MoneyManager {
         System.out.println("4 - Nach Kategorie anzeigen");
         System.out.println("5 - Monatsübersicht anzeigen");
         System.out.println("6 - Ausgaben pro Kategorie");
-        System.out.println("7 - Monatsbudget festlegen");
+        System.out.println("7 - Budget festlegen");
         System.out.println("8 - Budgetverbrauch anzeigen");
         System.out.println("9 - Sparziele verwalten");
         System.out.println("0 - Beenden");
@@ -268,42 +271,136 @@ public class MoneyManager {
         }
     }
 
-    // Feature 10: Fragt das Monatsbudget ab und speichert es
+    // Feature 10 und 18: Fragt, ob das Gesamtbudget oder das Budget einer Kategorie festgelegt wird
     static void monatsbudgetFestlegen() {
         System.out.println();
-        System.out.println("--- Monatsbudget festlegen ---");
-        if (monatsbudget > 0) {
-            System.out.println("Aktuelles Budget: " + formatiereBetrag(monatsbudget) + " EUR");
+        System.out.println("--- Budget festlegen ---");
+        zeigeAktuelleBudgets();
+        System.out.println("1 - Gesamtbudget für den Monat");
+        System.out.println("2 - Budget für eine Kategorie");
+        System.out.println("0 - Abbrechen");
+
+        while (true) {
+            System.out.print("Deine Auswahl: ");
+            String auswahl = scanner.nextLine().trim();
+            if (auswahl.equals("1")) {
+                monatsbudget = leseBetrag("Neues Gesamtbudget in EUR: ", false);
+                System.out.println("Gesamtbudget gespeichert: " + formatiereBetrag(monatsbudget) + " EUR");
+                return;
+            } else if (auswahl.equals("2")) {
+                kategorieBudgetFestlegen();
+                return;
+            } else if (auswahl.equals("0")) {
+                return;
+            }
+            System.out.println("Ungültige Auswahl. Bitte 0, 1 oder 2 eingeben.");
         }
-        monatsbudget = leseBetrag("Neues Monatsbudget in EUR: ", false);
-        System.out.println("Monatsbudget gespeichert: " + formatiereBetrag(monatsbudget) + " EUR");
     }
 
-    // Feature 11: Zeigt, wie viel Prozent des Budgets in einem Monat schon ausgegeben wurden
+    // Feature 18: Budget für eine einzelne Kategorie festlegen (0 entfernt das Budget wieder)
+    static void kategorieBudgetFestlegen() {
+        String kategorie = leseKategorie();
+        int index = indexDerKategorie(kategorie);
+        double budget = leseBetrag("Budget für " + kategorie + " in EUR (0 = kein Budget): ", true);
+        kategorieBudgets[index] = budget;
+
+        if (budget == 0) {
+            System.out.println("Budget für " + farbig(symbole[index] + " " + kategorie, kategorie) + " entfernt.");
+        } else {
+            System.out.println("Budget für " + farbig(symbole[index] + " " + kategorie, kategorie) + " gespeichert: "
+                    + formatiereBetrag(budget) + " EUR");
+        }
+
+        // Hinweis, wenn die Kategorie-Budgets zusammen mehr als das Gesamtbudget ergeben
+        double summe = 0;
+        for (int i = 0; i < kategorieBudgets.length; i++) {
+            summe += kategorieBudgets[i];
+        }
+        if (monatsbudget > 0 && summe > monatsbudget) {
+            System.out.println(mitFarbe("Hinweis: Die Kategorie-Budgets ergeben zusammen " + formatiereBetrag(summe)
+                    + " EUR und sind damit höher als das Gesamtbudget (" + formatiereBetrag(monatsbudget) + " EUR).", ROT));
+        }
+    }
+
+    // Zeigt das Gesamtbudget und alle festgelegten Kategorie-Budgets an
+    static void zeigeAktuelleBudgets() {
+        if (monatsbudget > 0) {
+            System.out.println("Gesamtbudget: " + formatiereBetrag(monatsbudget) + " EUR");
+        } else {
+            System.out.println("Gesamtbudget: noch nicht festgelegt");
+        }
+        for (int i = 0; i < kategorien.length; i++) {
+            if (kategorieBudgets[i] > 0) {
+                System.out.println("  " + farbig(symbole[i] + " " + String.format("%-13s", kategorien[i]), kategorien[i])
+                        + formatiereBetrag(kategorieBudgets[i]) + " EUR");
+            }
+        }
+    }
+
+    // Prüft, ob mindestens eine Kategorie ein eigenes Budget hat
+    static boolean gibtEsKategorieBudgets() {
+        for (int i = 0; i < kategorieBudgets.length; i++) {
+            if (kategorieBudgets[i] > 0) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    // Feature 11 und 18: Zeigt den Verbrauch des Gesamtbudgets und der Kategorie-Budgets für einen Monat
     static void budgetverbrauchAnzeigen() {
         System.out.println();
         System.out.println("--- Budgetverbrauch ---");
-        if (monatsbudget == 0) {
-            System.out.println("Es ist noch kein Monatsbudget festgelegt. Bitte zuerst Menüpunkt 7 wählen.");
+        if (monatsbudget == 0 && !gibtEsKategorieBudgets()) {
+            System.out.println("Es ist noch kein Budget festgelegt. Bitte zuerst Menüpunkt 7 wählen.");
             return;
         }
 
         String monat = leseMonat();
-        double ausgegeben = summeAusgabenImMonat(monat);
-        double prozent = ausgegeben / monatsbudget * 100;
-        double rest = monatsbudget - ausgegeben;
-
         System.out.println("Monat " + monat + ":");
-        System.out.println("  Budget:      " + String.format("%10s", formatiereBetrag(monatsbudget)) + " EUR");
+
+        if (monatsbudget > 0) {
+            double ausgegeben = summeAusgabenImMonat(monat);
+            System.out.println("Gesamt");
+            zeigeBudgetZeile(monatsbudget, ausgegeben);
+        }
+
+        if (gibtEsKategorieBudgets()) {
+            System.out.println("Pro Kategorie");
+            for (int i = 0; i < kategorien.length; i++) {
+                if (kategorieBudgets[i] > 0) {
+                    System.out.println(farbig(symbole[i] + " " + kategorien[i], kategorien[i]));
+                    zeigeBudgetZeile(kategorieBudgets[i], summeKategorieImMonat(kategorien[i], monat));
+                }
+            }
+        }
+    }
+
+    // Gibt Budget, ausgegebenen Betrag, Prozent mit Balken und Rest bzw. Überschreitung aus
+    static void zeigeBudgetZeile(double budget, double ausgegeben) {
+        double prozent = ausgegeben / budget * 100;
+        double rest = budget - ausgegeben;
+
+        System.out.println("  Budget:      " + String.format("%10s", formatiereBetrag(budget)) + " EUR");
         System.out.println("  Ausgegeben:  " + String.format("%10s", formatiereBetrag(ausgegeben)) + " EUR ("
                 + String.format("%.1f", prozent) + " %)");
         System.out.println("  " + fortschrittsbalken(prozent));
-
         if (rest >= 0) {
             System.out.println(mitFarbe("  Noch übrig:  " + String.format("%10s", formatiereBetrag(rest)) + " EUR", GRUEN));
         } else {
             System.out.println(mitFarbe("  ACHTUNG: Budget um " + formatiereBetrag(-rest) + " EUR überschritten!", ROT));
         }
+    }
+
+    // Summe der Ausgaben einer Kategorie im angegebenen Monat
+    static double summeKategorieImMonat(String kategorie, String monat) {
+        double summe = 0;
+        for (int i = 0; i < anzahlAusgaben; i++) {
+            if (ausgaben[i].kategorie().equals(kategorie) && istImMonat(ausgaben[i].datum(), monat)) {
+                summe += ausgaben[i].betrag();
+            }
+        }
+        return summe;
     }
 
     // Feature 12 und 17: Eigener Menübereich für Sparziele.

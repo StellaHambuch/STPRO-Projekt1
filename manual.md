@@ -41,7 +41,7 @@ Nach dem Start erscheint das Hauptmenü. Man gibt die Nummer einer Option ein un
 4 - Nach Kategorie anzeigen
 5 - Monatsübersicht anzeigen
 6 - Ausgaben pro Kategorie
-7 - Monatsbudget festlegen
+7 - Budget festlegen
 8 - Budgetverbrauch anzeigen
 9 - Sparziele verwalten
 0 - Beenden
@@ -172,31 +172,56 @@ Transport blau, Wohnen gelb, Sonstiges türkis. Warnungen erscheinen rot, positi
 Das funktioniert im Terminal von IntelliJ, im Windows Terminal und in PowerShell 7.
 Erscheinen stattdessen Zeichen wie `[32m`, in `MoneyManager.java` die Konstante `FARBEN_AN` auf `false` setzen.
 
-### 7 – Monatsbudget festlegen (implementiert)
+### 7 – Budget festlegen (implementiert)
 
-Man gibt ein Gesamtbudget für einen Monat ein. Es gilt für jeden Monat, bis ein neues festgelegt wird.
+Zuerst werden die aktuellen Budgets angezeigt. Dann wählt man, was festgelegt werden soll:
+
+- **1 – Gesamtbudget für den Monat:** gilt für alle Ausgaben zusammen.
+- **2 – Budget für eine Kategorie:** Kategorie auswählen und Betrag eingeben. Mit `0` wird das Budget der Kategorie wieder entfernt.
+  Ergeben die Kategorie-Budgets zusammen mehr als das Gesamtbudget, erscheint ein Hinweis.
+- **0 – Abbrechen**
+
+Die Budgets gelten für jeden Monat, bis neue festgelegt werden.
 
 ```
 Deine Auswahl: 7
---- Monatsbudget festlegen ---
-Neues Monatsbudget in EUR: 200
-Monatsbudget gespeichert: 200,00 EUR
+--- Budget festlegen ---
+Gesamtbudget: 300,00 EUR
+1 - Gesamtbudget für den Monat
+2 - Budget für eine Kategorie
+0 - Abbrechen
+Deine Auswahl: 2
+Kategorien:
+  1 - 🛒 Lebensmittel
+  2 - 🎮 Freizeit
+  ...
+Nummer der Kategorie: 2
+Budget für Freizeit in EUR (0 = kein Budget): 60
+Budget für 🎮 Freizeit gespeichert: 60,00 EUR
 ```
 
 ### 8 – Budgetverbrauch anzeigen (implementiert)
 
-Für einen Monat werden Budget, Ausgaben, verbrauchte Prozent (mit Balken) und der Rest angezeigt.
-Ist das Budget überschritten, erscheint eine rote Warnung. Ohne festgelegtes Budget kommt ein Hinweis auf Menüpunkt 7.
+Für einen Monat wird zuerst das Gesamtbudget und danach jede Kategorie mit eigenem Budget angezeigt:
+Budget, Ausgaben, verbrauchte Prozent (mit Balken) und Rest. Überschreitungen erscheinen als rote Warnung.
+Ist noch gar kein Budget festgelegt, kommt ein Hinweis auf Menüpunkt 7.
 
 ```
 Deine Auswahl: 8
 --- Budgetverbrauch ---
 Monat (MM.JJJJ): 11.2026
 Monat 11.2026:
-  Budget:          200,00 EUR
-  Ausgegeben:      102,50 EUR (51,2 %)
-  [##########..........]  51,2 %
-  Noch übrig:       97,50 EUR
+Gesamt
+  Budget:          300,00 EUR
+  Ausgegeben:      102,50 EUR (34,2 %)
+  [######..............]  34,2 %
+  Noch übrig:      197,50 EUR
+Pro Kategorie
+🎮 Freizeit
+  Budget:           60,00 EUR
+  Ausgegeben:       90,00 EUR (150,0 %)
+  [####################] 150,0 %
+  ACHTUNG: Budget um 30,00 EUR überschritten!
 ```
 
 ### 9 – Sparziele verwalten (implementiert)
