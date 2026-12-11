@@ -43,3 +43,17 @@ Hier wird festgehalten, mit welchen Prompts die KI am Projekt gearbeitet hat und
 - `src/MoneyManager.java` (Hauptmenü mit Scanner) und `src/Ausgabe.java` (Record) erstellt; Feature 1 „Ausgabe eintragen“ umgesetzt, inklusive Prüfung der Eingaben und Speicherung in einem Array. Alle anderen Menüpunkte zeigen „noch nicht implementiert“.
 - Mit `javac` fehlerfrei kompiliert und einmal mit Testeingaben gestartet.
 - `manual.md` und `prompts.md` angelegt, in `features.md` Feature 1 abgehakt (die anderen mit `[ ]` markiert), in `README.md` den Abschnitt „Vorgehen“ ergänzt.
+
+---
+
+## 11.12.2026
+
+**Prompt:**
+
+> Ich will heute mein Projekt fertig machen. Schau in Moodle nach, welche Punkte für die finale Abgabe erfüllt sein müssen, und programmiere die fehlenden Features (mindestens 5 müssen fertig sein). Halte dich an readme.md, features.md und agents.md.
+
+**Ergebnis:**
+
+- Neuer Record `src/Einnahme.java`; in `MoneyManager.java` die Features 2 (Einnahme eintragen), 3 (Alle Buchungen anzeigen), 4 (Nach Kategorie anzeigen), 5 (Symbole pro Kategorie), 7 (Monatsübersicht), 8 (Ausgaben pro Kategorie) und 9 (Textgrafik mit `#`-Balken) umgesetzt. Daten weiterhin nur in Arrays, keine Collections.
+- Kleine Hilfsmethoden ergänzt (`istImMonat`, `leseMonat`, `balken`, `formatiereBetrag` u. a.), damit jede Methode nur eine Aufgabe hat.
+- Mit `javac` kompiliert und mit Testeingaben inklusive Fehleingaben ausprobiert; `features.md` abgehakt und `manual.md` für alle neuen Menüpunkte ergänzt.

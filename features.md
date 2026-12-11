@@ -1,14 +1,14 @@
 # Features 
 
 1. [x] **Ausgabe eintragen** – Betrag, Kategorie, Datum und kurze Beschreibung einer Ausgabe eingeben.
-2. [ ] **Einnahme eintragen** – Betrag, Datum und Beschreibung einer Einnahme eingeben.
-3. [ ] **Alle Buchungen anzeigen** – Gespeicherte Einnahmen und Ausgaben mit ihren Angaben auflisten.
-4. [ ] **Nach Kategorie anzeigen** – Ausgaben einer ausgewählten Kategorie anzeigen, zum Beispiel Lebensmittel, Freizeit, Transport oder Wohnen.
-5. [ ] **Kategorien mit Symbolen kennzeichnen** – Einer Kategorie ein leicht erkennbares Symbol zuordnen, zum Beispiel 🛒 für Lebensmittel, 🎮 für Freizeit oder 🚆 für Transport.
+2. [x] **Einnahme eintragen** – Betrag, Datum und Beschreibung einer Einnahme eingeben.
+3. [x] **Alle Buchungen anzeigen** – Gespeicherte Einnahmen und Ausgaben mit ihren Angaben auflisten.
+4. [x] **Nach Kategorie anzeigen** – Ausgaben einer ausgewählten Kategorie anzeigen, zum Beispiel Lebensmittel, Freizeit, Transport oder Wohnen.
+5. [x] **Kategorien mit Symbolen kennzeichnen** – Einer Kategorie ein leicht erkennbares Symbol zuordnen, zum Beispiel 🛒 für Lebensmittel, 🎮 für Freizeit oder 🚆 für Transport.
 6. [ ] **Kategorien farblich markieren** – Kategorien in der Konsolenausgabe durch unterschiedliche Farben hervorheben, sofern die Konsole dies unterstützt.
-7. [ ] **Monatsübersicht anzeigen** – Für einen ausgewählten Monat Einnahmen, Ausgaben und den verbleibenden Betrag (Einnahmen minus Ausgaben) zusammenfassen.
-8. [ ] **Ausgaben pro Kategorie zusammenfassen** – Anzeigen, wie viel im ausgewählten Monat in jeder Kategorie ausgegeben wurde.
-9. [ ] **Einfache Textgrafik anzeigen** – Die Ausgaben pro Kategorie als Balken aus Zeichen wie `#` darstellen. Je länger der Balken, desto höher der Betrag.
+7. [x] **Monatsübersicht anzeigen** – Für einen ausgewählten Monat Einnahmen, Ausgaben und den verbleibenden Betrag (Einnahmen minus Ausgaben) zusammenfassen.
+8. [x] **Ausgaben pro Kategorie zusammenfassen** – Anzeigen, wie viel im ausgewählten Monat in jeder Kategorie ausgegeben wurde.
+9. [x] **Einfache Textgrafik anzeigen** – Die Ausgaben pro Kategorie als Balken aus Zeichen wie `#` darstellen. Je länger der Balken, desto höher der Betrag.
 10. [ ] **Monatsbudget festlegen** – Ein Gesamtbudget für den Monat eingeben.
 11. [ ] **Budgetverbrauch anzeigen** – Berechnen und anzeigen, wie viel Prozent des Monatsbudgets bereits ausgegeben wurden und welcher Betrag noch übrig ist. Liegen die Ausgaben über dem Budget, soll das ebenfalls deutlich angezeigt werden.
 12. [ ] **Sparziele verwalten** – In einem eigenen Bereich des Konsolenmenüs mehrere Sparziele anlegen, zum Beispiel „Auto“, „Kleidung“ oder „Urlaub“.
