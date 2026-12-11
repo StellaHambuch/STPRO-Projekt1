@@ -17,6 +17,7 @@
 15. [x] **Sparfortschritt anzeigen** – Für jedes Ziel den gesparten Betrag, den noch fehlenden Betrag und den Fortschritt in Prozent anzeigen. Erreichte Ziele werden als abgeschlossen kenntlich gemacht.
 16. [x] **Sparziele als Textgrafik anzeigen** – Den Fortschritt mit einem einfachen Balken aus Zeichen wie `#` darstellen.
 17. [x] **Konsolenmenü verwenden** – Über ein Menü eine Funktion auswählen, den Sparziel-Bereich öffnen und das Programm beenden.
+
 ### Nachträgliche Erweiterung
 
 Nicht Teil der ursprünglichen Planung, nach Fertigstellung der Features 1–17 ergänzt:
