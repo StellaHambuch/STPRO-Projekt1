@@ -13,13 +13,14 @@ Das Projekt wurde im Rahmen der Lehrveranstaltung Strukturierte Programmierung (
 
 ## Funktionen
 
-Das Programm wird über ein Konsolenmenü bedient. Alle 17 ursprünglich geplanten Features aus [features.md](features.md) sind umgesetzt, dazu eine nachträgliche Erweiterung (Feature 18, Budget pro Kategorie):
+Das Programm wird über ein Konsolenmenü bedient. Alle 17 ursprünglich geplanten Features aus [features.md](features.md) sind umgesetzt, dazu zwei nachträgliche Erweiterungen (Features 18 und 19 rund ums Budget):
 
 - **Buchungen:** Einnahmen und Ausgaben mit Betrag, Datum und Beschreibung erfassen; Ausgaben bekommen eine Kategorie (Lebensmittel, Freizeit, Transport, Wohnen, Sonstiges).
 - **Anzeigen:** alle Buchungen auflisten oder nur die Ausgaben einer Kategorie. Jede Kategorie hat ein Symbol (z. B. 🛒, 🎮, 🚆) und eine eigene Farbe.
 - **Auswertung:** Monatsübersicht mit Einnahmen, Ausgaben und verbleibendem Betrag sowie Ausgaben pro Kategorie als Balkengrafik aus `#`.
 - **Budget:** ein Gesamtbudget festlegen und sehen, wie viel Prozent davon verbraucht sind; eine Überschreitung wird rot angezeigt.
 - **Budget pro Kategorie (nachträgliche Erweiterung):** zusätzlich für einzelne Kategorien ein eigenes Budget festlegen; der Budgetverbrauch zeigt dann jede dieser Kategorien getrennt an. Diese Änderung war nicht Teil der ursprünglichen Planung und wurde nach Fertigstellung der geplanten Features ergänzt (siehe [prompts.md](prompts.md), Eintrag 11.12.2026 (4)).
+- **Budget-Hinweise (nachträgliche Erweiterung):** „Ausgaben pro Kategorie“ zeigt bei jeder Kategorie und bei der Gesamtsumme, ob ein Budget festgelegt ist, wie hoch es ist und um wie viel es überschritten wurde. Beim Eintragen einer Ausgabe erscheint eine Warnung, wenn dadurch ein Budget überschritten wird; gespeichert wird die Ausgabe trotzdem. Auch diese Änderung war nicht ursprünglich geplant (siehe [prompts.md](prompts.md), Eintrag 11.12.2026 (5)).
 - **Sparziele:** in einem eigenen Menübereich mehrere Ziele mit Symbol, Zielbetrag und gespartem Betrag anlegen, Beträge ergänzen oder anpassen und den Fortschritt in Prozent und als Balken anzeigen.
 
 Die Daten werden nur gespeichert, solange das Programm läuft.

@@ -139,6 +139,36 @@ public class MoneyManager {
         System.out.println("Gespeichert: " + datum + " | " + farbig(symbolZuKategorie(kategorie) + " " + kategorie, kategorie)
                 + " | " + formatiereBetrag(betrag) + " EUR | " + beschreibung);
         System.out.println("Anzahl gespeicherter Ausgaben: " + anzahlAusgaben);
+
+        // Feature 19: Nach dem Speichern prüfen, ob dadurch ein Budget überschritten ist
+        warneBeiBudgetUeberschreitung(kategorie, datum);
+    }
+
+    // Feature 19: Gibt eine Warnung aus, wenn im Monat der Ausgabe das Kategorie-Budget
+    // oder das Gesamtbudget überschritten ist. Die Ausgabe bleibt trotzdem gespeichert.
+    static void warneBeiBudgetUeberschreitung(String kategorie, String datum) {
+        String monat = datum.substring(3); // aus "05.11.2026" wird "11.2026"
+        int index = indexDerKategorie(kategorie);
+
+        if (kategorieBudgets[index] > 0) {
+            double ausgegeben = summeKategorieImMonat(kategorie, monat);
+            if (ausgegeben > kategorieBudgets[index]) {
+                System.out.println(mitFarbe("⚠ Achtung: Budget für " + kategorie + " im Monat " + monat + " um "
+                        + formatiereBetrag(ausgegeben - kategorieBudgets[index]) + " EUR überschritten (Budget "
+                        + formatiereBetrag(kategorieBudgets[index]) + " EUR, ausgegeben "
+                        + formatiereBetrag(ausgegeben) + " EUR).", ROT));
+            }
+        }
+
+        if (monatsbudget > 0) {
+            double ausgegeben = summeAusgabenImMonat(monat);
+            if (ausgegeben > monatsbudget) {
+                System.out.println(mitFarbe("⚠ Achtung: Gesamtbudget im Monat " + monat + " um "
+                        + formatiereBetrag(ausgegeben - monatsbudget) + " EUR überschritten (Budget "
+                        + formatiereBetrag(monatsbudget) + " EUR, ausgegeben "
+                        + formatiereBetrag(ausgegeben) + " EUR).", ROT));
+            }
+        }
     }
 
     // Feature 2: Fragt Betrag, Datum und Beschreibung einer Einnahme ab und speichert sie im Array
@@ -263,12 +293,37 @@ public class MoneyManager {
         }
 
         System.out.println("Monat " + monat + ":");
+        double gesamt = 0;
         for (int i = 0; i < kategorien.length; i++) {
+            gesamt += summen[i];
             // Balkenlänge im Verhältnis zur größten Summe (Dreisatz)
             int laenge = (int) Math.round(summen[i] / maximum * MAX_BALKEN);
+            // Feature 19: Budget der Kategorie mit anzeigen (Budget: nein / Budget: 60,00 EUR)
             System.out.println("  " + farbig(symbole[i] + " " + String.format("%-13s", kategorien[i]), kategorien[i])
-                    + String.format("%10s", formatiereBetrag(summen[i])) + " EUR  " + farbig(balken(laenge), kategorien[i]));
+                    + String.format("%10s", formatiereBetrag(summen[i])) + " EUR  "
+                    + String.format("%-22s", budgetText(kategorieBudgets[i]))
+                    + farbig(balken(laenge), kategorien[i]));
+            if (kategorieBudgets[i] > 0 && summen[i] > kategorieBudgets[i]) {
+                System.out.println(mitFarbe("     ⚠ Budget um " + formatiereBetrag(summen[i] - kategorieBudgets[i])
+                        + " EUR überschritten", ROT));
+            }
         }
+
+        // Gesamtsumme mit Gesamtbudget
+        System.out.println("  " + String.format("%-16s", "Gesamt") + String.format("%10s", formatiereBetrag(gesamt))
+                + " EUR  " + budgetText(monatsbudget));
+        if (monatsbudget > 0 && gesamt > monatsbudget) {
+            System.out.println(mitFarbe("     ⚠ Gesamtbudget um " + formatiereBetrag(gesamt - monatsbudget)
+                    + " EUR überschritten", ROT));
+        }
+    }
+
+    // Feature 19: Text für die Budget-Spalte; 0 heißt, dass kein Budget festgelegt ist
+    static String budgetText(double budget) {
+        if (budget > 0) {
+            return "Budget: " + formatiereBetrag(budget) + " EUR";
+        }
+        return "Budget: nein";
     }
 
     // Feature 10 und 18: Fragt, ob das Gesamtbudget oder das Budget einer Kategorie festgelegt wird

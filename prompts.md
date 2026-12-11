@@ -101,3 +101,19 @@ Hier wird festgehalten, mit welchen Prompts die KI am Projekt gearbeitet hat und
 - Neues, zusätzliches Feature 18 (in `features.md` als Erweiterung gekennzeichnet): Array `kategorieBudgets` (gleicher Index wie `kategorien`); Menüpunkt 7 heißt jetzt „Budget festlegen“ und bietet Gesamtbudget oder Budget pro Kategorie an, mit Hinweis, wenn die Kategorie-Budgets zusammen das Gesamtbudget übersteigen.
 - Menüpunkt 8 zeigt jetzt Gesamtbudget und jede Kategorie mit Budget getrennt an; die Ausgabe einer Budgetzeile steckt in der neuen Methode `zeigeBudgetZeile`, damit sie nicht doppelt programmiert ist.
 - Kompiliert und getestet (Budget setzen, überschreiten, wieder entfernen); `features.md`, `manual.md` und `README.md` ergänzt.
+
+---
+
+## 11.12.2026 (5) – nachträgliche Erweiterung
+
+*Zusätzliche Änderung, die nicht in der ursprünglichen Featureliste (1–17) geplant war. Sie wurde nach Fertigstellung aller geplanten Features auf eigenen Wunsch ergänzt.*
+
+**Prompt:**
+
+> Bei der Ausgabenzusammenfassung fände ich es auch schön, wenn dabei steht: Budget festgelegt ja/nein und wenn ja, wie viel. Dann eine Warnung beim Eintragen, dass es das Budget überschreitet und um wie viel, aber man kann es trotzdem eintragen. Und dann auch bei der Zusammenfassung ein extra Hinweis „Budget um … € überschritten“. Genauso bei Prompt-Protokoll und README ergänzen.
+
+**Ergebnis:**
+
+- Neues, zusätzliches Feature 19: „Ausgaben pro Kategorie“ (Menü 6) zeigt pro Kategorie und für die Gesamtsumme die Budget-Spalte (`Budget: nein` oder Betrag) und rot, um wie viel ein Budget überschritten ist; neue Hilfsmethode `budgetText`.
+- Neue Methode `warneBeiBudgetUeberschreitung`: Nach dem Speichern einer Ausgabe wird für deren Monat das Kategorie- und das Gesamtbudget geprüft; bei Überschreitung erscheint eine rote Warnung mit Betrag, die Ausgabe bleibt gespeichert.
+- Kompiliert und getestet (Budget unterschritten, Kategorie- und Gesamtbudget überschritten); `features.md` (unter „Nachträgliche Erweiterung“), `README.md` und `manual.md` ergänzt.

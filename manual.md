@@ -78,6 +78,17 @@ Regeln für die Eingaben:
 - **Datum:** genau im Format `TT.MM.JJJJ`, z. B. `05.11.2026` (nicht `5.11.2026`)
 - **Beschreibung:** darf nicht leer sein
 
+Ist für die Kategorie oder insgesamt ein Budget festgelegt (Menüpunkt 7) und wird es durch die neue Ausgabe
+im Monat der Ausgabe überschritten, erscheint direkt nach dem Speichern eine rote Warnung mit dem Betrag.
+Die Ausgabe bleibt trotzdem gespeichert.
+
+```
+Gespeichert: 14.11.2026 | 🎮 Freizeit | 45,00 EUR | Kino
+Anzahl gespeicherter Ausgaben: 3
+⚠ Achtung: Budget für Freizeit im Monat 11.2026 um 35,00 EUR überschritten (Budget 60,00 EUR, ausgegeben 95,00 EUR).
+⚠ Achtung: Gesamtbudget im Monat 11.2026 um 7,50 EUR überschritten (Budget 100,00 EUR, ausgegeben 107,50 EUR).
+```
+
 Hinweis: Alle Buchungen werden nur gespeichert, solange das Programm läuft.
 
 ### 2 – Einnahme eintragen (implementiert)
@@ -152,17 +163,22 @@ Monat 11.2026:
 
 Für einen Monat wird die Summe jeder Kategorie angezeigt, dazu ein Balken aus `#`.
 Die Kategorie mit den höchsten Ausgaben bekommt den längsten Balken (30 Zeichen).
+Neben jeder Kategorie und bei der Gesamtsumme steht, ob ein Budget festgelegt ist (`Budget: nein`)
+oder wie hoch es ist. Ist ein Budget überschritten, steht darunter rot, um wie viel.
 
 ```
 Deine Auswahl: 6
 --- Ausgaben pro Kategorie ---
 Monat (MM.JJJJ): 11.2026
 Monat 11.2026:
-  🛒 Lebensmittel      12,50 EUR  #########
-  🎮 Freizeit          40,00 EUR  ##############################
-  🚆 Transport         30,00 EUR  #######################
-  🏠 Wohnen             0,00 EUR  
-  📦 Sonstiges          0,00 EUR  
+  🛒 Lebensmittel      12,50 EUR  Budget: nein          ####
+  🎮 Freizeit          95,00 EUR  Budget: 60,00 EUR     ##############################
+     ⚠ Budget um 35,00 EUR überschritten
+  🚆 Transport         30,00 EUR  Budget: nein          #########
+  🏠 Wohnen             0,00 EUR  Budget: nein
+  📦 Sonstiges          0,00 EUR  Budget: nein
+  Gesamt              137,50 EUR  Budget: 100,00 EUR
+     ⚠ Gesamtbudget um 37,50 EUR überschritten
 ```
 
 ### Farben (implementiert)
