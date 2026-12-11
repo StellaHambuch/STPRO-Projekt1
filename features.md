@@ -17,6 +17,10 @@
 15. [x] **Sparfortschritt anzeigen** – Für jedes Ziel den gesparten Betrag, den noch fehlenden Betrag und den Fortschritt in Prozent anzeigen. Erreichte Ziele werden als abgeschlossen kenntlich gemacht.
 16. [x] **Sparziele als Textgrafik anzeigen** – Den Fortschritt mit einem einfachen Balken aus Zeichen wie `#` darstellen.
 17. [x] **Konsolenmenü verwenden** – Über ein Menü eine Funktion auswählen, den Sparziel-Bereich öffnen und das Programm beenden.
+### Nachträgliche Erweiterung
+
+Nicht Teil der ursprünglichen Planung, nach Fertigstellung der Features 1–17 ergänzt:
+
 18. [x] **Budget pro Kategorie** – Für einzelne Kategorien ein eigenes Monatsbudget festlegen und im Budgetverbrauch sehen, wie viel davon verbraucht ist; Überschreitungen werden markiert.
 
-Stand 11.12.2026: Alle 18 Features sind umgesetzt. Wie sie bedient werden, steht in [manual.md](manual.md).
+Stand 11.12.2026: Alle 17 geplanten Features und die Erweiterung (18) sind umgesetzt. Wie sie bedient werden, steht in [manual.md](manual.md).
