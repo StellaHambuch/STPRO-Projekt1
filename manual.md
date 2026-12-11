@@ -2,12 +2,12 @@
 
 ## Voraussetzungen
 
-- Java JDK 16 oder neuer (wegen `record`), getestet mit JDK 25
+- Java JDK 16 oder neuer (wegen `record`), getestet mit JDK 21 und 25
 - Eine Konsole (PowerShell, Eingabeaufforderung oder das Terminal in IntelliJ)
 
 ## Kompilieren
 
-Im Projektordner (`STPRO-Projekt`) ausführen:
+Im Projektordner (dort, wo der Ordner `src` liegt) ausführen:
 
 ```
 javac -encoding UTF-8 -d out src/*.java
@@ -21,7 +21,7 @@ Die kompilierten `.class`-Dateien landen im Ordner `out`.
 java -cp out MoneyManager
 ```
 
-Falls Umlaute (ä, ö, ü) in der Konsole falsch angezeigt werden:
+Falls Umlaute (ä, ö, ü) oder Symbole (🛒, 🚗 …) in der Konsole falsch angezeigt werden:
 
 ```
 java -Dstdout.encoding=UTF-8 -cp out MoneyManager

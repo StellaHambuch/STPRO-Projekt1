@@ -18,4 +18,4 @@
 16. [x] **Sparziele als Textgrafik anzeigen** – Den Fortschritt mit einem einfachen Balken aus Zeichen wie `#` darstellen.
 17. [x] **Konsolenmenü verwenden** – Über ein Menü eine Funktion auswählen, den Sparziel-Bereich öffnen und das Programm beenden.
 
-Die Features beschreiben den geplanten Projektumfang. Sie können schrittweise umgesetzt werden. Für eine erste Version bieten sich Einnahmen und Ausgaben erfassen, die Monatsübersicht, das Budget sowie Sparziele mit Fortschritt an; Symbole, Farben und Textgrafiken können anschließend ergänzt werden.
+Stand 11.12.2026: Alle 17 Features sind umgesetzt. Wie sie bedient werden, steht in [manual.md](manual.md).

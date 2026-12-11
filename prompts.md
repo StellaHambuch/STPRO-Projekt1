@@ -50,7 +50,7 @@ Hier wird festgehalten, mit welchen Prompts die KI am Projekt gearbeitet hat und
 
 **Prompt:**
 
-> Ich will heute mein Projekt fertig machen. Schau in Moodle nach, welche Punkte für die finale Abgabe erfüllt sein müssen, und programmiere die fehlenden Features (mindestens 5 müssen fertig sein). Halte dich an readme.md, features.md und agents.md.
+> Ich will heute mein Projekt in STPRO fertig machen. Schau bitte in Moodle unter dem Fach nach, welche Punkte erfüllt sein müssen und welche To-dos ich heute habe. Wir machen ja eh Agentic Programming, da bist du auch der Programmierer.
 
 **Ergebnis:**
 
@@ -71,3 +71,17 @@ Hier wird festgehalten, mit welchen Prompts die KI am Projekt gearbeitet hat und
 - Restliche Features umgesetzt: 6 (Kategorien farbig mit ANSI-Codes, abschaltbar über `FARBEN_AN`), 10 und 11 (Monatsbudget und Budgetverbrauch mit Prozent, Balken und Warnung), 12 bis 16 (Sparziele mit neuem Record `src/Sparziel.java`, eigenem Untermenü, Symbolen, Betrag hinzufügen/anpassen und Fortschrittsbalken) sowie 17 (Hauptmenü mit Sparziel-Bereich).
 - `leseBetrag` um eine zweite Variante mit eigener Frage erweitert, bei der auch 0 erlaubt ist; Platzhalter „noch nicht implementiert“ entfernt.
 - Kompiliert und mit Testeingaben (auch ungültigen) durchgespielt; alle 17 Features in `features.md` abgehakt, `manual.md` ergänzt.
+
+---
+
+## 11.12.2026 (3)
+
+**Prompt:**
+
+> Kannst du noch mein Prompt-Protokoll und die README abgleichen, ob dann alles in allem alles passt, sodass ich wirklich nur noch testen bzw. das Video machen muss?
+
+**Ergebnis:**
+
+- `README.md` vom geplanten auf den fertigen Stand gebracht (Abschnitte „Funktionen“ und „Aufbau“ statt „Geplante Nutzung“).
+- `features.md`, `manual.md` und dieses Protokoll mit dem Code abgeglichen; Schlusssatz in `features.md` und die Startanleitung in `manual.md` aktualisiert.
+- Abgabe-Anforderungen aus Moodle geprüft: mindestens 5 Features fertig und abgehakt, Code kompiliert.
