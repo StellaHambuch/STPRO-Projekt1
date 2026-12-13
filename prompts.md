@@ -149,3 +149,18 @@ Hier wird festgehalten, mit welchen Prompts die KI am Projekt gearbeitet hat und
 - Neues, zusätzliches Feature 20: Methode `warneBeiMinus` berechnet nach dem Speichern einer Ausgabe für deren Monat Einnahmen minus Ausgaben und gibt bei einem negativen Ergebnis eine rote Warnung mit dem Betrag aus.
 - Wiederverwendung der vorhandenen Methoden `summeEinnahmenImMonat` und `summeAusgabenImMonat`, damit nichts doppelt programmiert ist.
 - Kompiliert und getestet; `features.md` (unter „Nachträgliche Erweiterung“), `README.md` und `manual.md` ergänzt.
+
+---
+
+## 13.12.2026 (8) – nachträgliche Änderung
+
+*Ergänzung zu Feature 19, nach Fertigstellung auf eigenen Wunsch.*
+
+**Prompt:**
+
+> Ergänze bitte in der Ansicht „Ausgaben pro Kategorie“ eine zusätzliche Spalte, die zeigt, wie viel vom jeweiligen Budget noch übrig ist.
+
+**Ergebnis:**
+
+- Neue Spalte „Rest“ in Menü 6 für jede Kategorie und für die Gesamtsumme; neue Hilfsmethode `restText` (ohne Budget „Rest: -“, bei Überschreitung negativer Rest).
+- Kompiliert und getestet (Budget eingehalten, überschritten, kein Budget); Beschreibung von Feature 19 in `features.md` sowie `README.md` und `manual.md` angepasst.

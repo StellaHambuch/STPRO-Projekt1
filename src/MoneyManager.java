@@ -316,6 +316,7 @@ public class MoneyManager {
             System.out.println("  " + farbig(symbole[i] + " " + String.format("%-13s", kategorien[i]), kategorien[i])
                     + String.format("%10s", formatiereBetrag(summen[i])) + " EUR  "
                     + String.format("%-22s", budgetText(kategorieBudgets[i]))
+                    + String.format("%-21s", restText(kategorieBudgets[i], summen[i]))
                     + farbig(balken(laenge), kategorien[i]));
             if (kategorieBudgets[i] > 0 && summen[i] > kategorieBudgets[i]) {
                 System.out.println(mitFarbe("     ⚠ Budget um " + formatiereBetrag(summen[i] - kategorieBudgets[i])
@@ -325,11 +326,20 @@ public class MoneyManager {
 
         // Gesamtsumme mit Gesamtbudget
         System.out.println("  " + String.format("%-16s", "Gesamt") + String.format("%10s", formatiereBetrag(gesamt))
-                + " EUR  " + budgetText(monatsbudget));
+                + " EUR  " + String.format("%-22s", budgetText(monatsbudget)) + restText(monatsbudget, gesamt));
         if (monatsbudget > 0 && gesamt > monatsbudget) {
             System.out.println(mitFarbe("     ⚠ Gesamtbudget um " + formatiereBetrag(gesamt - monatsbudget)
                     + " EUR überschritten", ROT));
         }
+    }
+
+    // Text für die Spalte "Rest": wie viel vom Budget noch übrig ist.
+    // Ohne Budget steht "Rest: -", bei Überschreitung wird der Rest negativ.
+    static String restText(double budget, double ausgegeben) {
+        if (budget > 0) {
+            return "Rest: " + formatiereBetrag(budget - ausgegeben) + " EUR";
+        }
+        return "Rest: -";
     }
 
     // Feature 19: Text für die Budget-Spalte; 0 heißt, dass kein Budget festgelegt ist

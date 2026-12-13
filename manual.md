@@ -173,21 +173,21 @@ Monat 11.2026:
 Für einen Monat wird die Summe jeder Kategorie angezeigt, dazu ein Balken aus `#`.
 Die Kategorie mit den höchsten Ausgaben bekommt den längsten Balken (30 Zeichen).
 Neben jeder Kategorie und bei der Gesamtsumme steht, ob ein Budget festgelegt ist (`Budget: nein`)
-oder wie hoch es ist. Ist ein Budget überschritten, steht darunter rot, um wie viel.
+oder wie hoch es ist, und in der Spalte `Rest`, wie viel davon noch übrig ist (`Rest: -` ohne Budget).
+Ist ein Budget überschritten, wird der Rest negativ und darunter steht rot, um wie viel.
 
 ```
 Deine Auswahl: 6
 --- Ausgaben pro Kategorie ---
-Monat (MM.JJJJ): 11.2026
-Monat 11.2026:
-  🛒 Lebensmittel      12,50 EUR  Budget: nein          ####
-  🎮 Freizeit          95,00 EUR  Budget: 60,00 EUR     ##############################
-     ⚠ Budget um 35,00 EUR überschritten
-  🚆 Transport         30,00 EUR  Budget: nein          #########
-  🏠 Wohnen             0,00 EUR  Budget: nein
-  📦 Sonstiges          0,00 EUR  Budget: nein
-  Gesamt              137,50 EUR  Budget: 100,00 EUR
-     ⚠ Gesamtbudget um 37,50 EUR überschritten
+Monat (MM.JJJJ): 12.2026
+Monat 12.2026:
+  🛒 Lebensmittel     336,25 EUR  Budget: 340,00 EUR    Rest: 3,75 EUR       ################
+  🎮 Freizeit         175,79 EUR  Budget: 160,00 EUR    Rest: -15,79 EUR     ########
+     ⚠ Budget um 15,79 EUR überschritten
+  🚆 Transport        184,60 EUR  Budget: 190,00 EUR    Rest: 5,40 EUR       #########
+  🏠 Wohnen           639,70 EUR  Budget: 650,00 EUR    Rest: 10,30 EUR      ##############################
+  📦 Sonstiges        245,10 EUR  Budget: nein          Rest: -              ###########
+  Gesamt             1581,44 EUR  Budget: 1600,00 EUR   Rest: 18,56 EUR
 ```
 
 ### Farben (implementiert)
