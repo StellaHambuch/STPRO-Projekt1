@@ -24,5 +24,6 @@ Nicht Teil der ursprünglichen Planung, nach Fertigstellung der Features 1–17 
 
 18. [x] **Budget pro Kategorie** – Für einzelne Kategorien ein eigenes Monatsbudget festlegen und im Budgetverbrauch sehen, wie viel davon verbraucht ist; Überschreitungen werden markiert.
 19. [x] **Budget in der Ausgaben-Zusammenfassung und Warnung beim Eintragen** – Bei „Ausgaben pro Kategorie“ steht für jede Kategorie und für die Gesamtsumme, ob ein Budget festgelegt ist und wie hoch es ist; Überschreitungen werden mit Betrag angezeigt. Beim Eintragen einer Ausgabe erscheint eine Warnung, wenn dadurch ein Budget überschritten ist; die Ausgabe wird trotzdem gespeichert.
+20. [x] **Warnung bei Minus** – Beim Eintragen einer Ausgabe erscheint eine Warnung, wenn im Monat der Ausgabe mehr ausgegeben als eingenommen wurde, mit dem Betrag des Minus; die Ausgabe wird trotzdem gespeichert.
 
-Stand 11.12.2026: Alle 17 geplanten Features und die Erweiterungen (18 und 19) sind umgesetzt. Wie sie bedient werden, steht in [manual.md](manual.md).
+Stand 11.12.2026: Alle 17 geplanten Features und die Erweiterungen (18 bis 20) sind umgesetzt. Wie sie bedient werden, steht in [manual.md](manual.md).

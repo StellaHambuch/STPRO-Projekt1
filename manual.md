@@ -89,6 +89,15 @@ Anzahl gespeicherter Ausgaben: 3
 ⚠ Achtung: Gesamtbudget im Monat 11.2026 um 7,50 EUR überschritten (Budget 100,00 EUR, ausgegeben 107,50 EUR).
 ```
 
+Außerdem wird geprüft, ob im Monat der Ausgabe jetzt mehr ausgegeben als eingenommen wurde.
+Dann erscheint ebenfalls eine rote Warnung; auch hier bleibt die Ausgabe gespeichert.
+
+```
+Gespeichert: 20.12.2026 | 📦 Sonstiges | 500,00 EUR | Laptop-Reparatur
+Anzahl gespeicherter Ausgaben: 38
+⚠ Achtung: Im Monat 12.2026 wurde 81,44 EUR mehr ausgegeben als eingenommen.
+```
+
 Hinweis: Alle Buchungen werden nur gespeichert, solange das Programm läuft.
 
 ### 2 – Einnahme eintragen (implementiert)

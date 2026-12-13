@@ -133,3 +133,19 @@ Hier wird festgehalten, mit welchen Prompts die KI am Projekt gearbeitet hat und
 - In `zeigeBudgetZeile` die Zeile mit dem `#`-Fortschrittsbalken entfernt: Menü 8 „Budgetverbrauch“ zeigt jetzt nur noch Budget, Ausgegeben mit Prozent und Rest bzw. Überschreitung.
 - Die Balken bei „Ausgaben pro Kategorie“ (Feature 9) und beim Sparfortschritt (Feature 16) bleiben unverändert, die Featureliste stimmt also weiterhin.
 - Kompiliert und getestet; Beispiel in `manual.md` angepasst.
+
+---
+
+## 13.12.2026 (7) – nachträgliche Erweiterung
+
+*Zusätzliche Änderung, die nicht in der ursprünglichen Featureliste (1–17) geplant war. Sie wurde nach Fertigstellung aller geplanten Features auf eigenen Wunsch ergänzt.*
+
+**Prompt:**
+
+> Ergänze bitte beim Eintragen einer Ausgabe eine Warnung, wenn im Monat mehr ausgegeben als eingenommen wurde. Die Ausgabe soll trotzdem gespeichert werden. Bitte als eigenes Feature und als nachträgliche Erweiterung dokumentieren.
+
+**Ergebnis:**
+
+- Neues, zusätzliches Feature 20: Methode `warneBeiMinus` berechnet nach dem Speichern einer Ausgabe für deren Monat Einnahmen minus Ausgaben und gibt bei einem negativen Ergebnis eine rote Warnung mit dem Betrag aus.
+- Wiederverwendung der vorhandenen Methoden `summeEinnahmenImMonat` und `summeAusgabenImMonat`, damit nichts doppelt programmiert ist.
+- Kompiliert und getestet; `features.md` (unter „Nachträgliche Erweiterung“), `README.md` und `manual.md` ergänzt.

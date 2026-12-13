@@ -142,6 +142,20 @@ public class MoneyManager {
 
         // Feature 19: Nach dem Speichern prüfen, ob dadurch ein Budget überschritten ist
         warneBeiBudgetUeberschreitung(kategorie, datum);
+
+        // Feature 20: Prüfen, ob im Monat jetzt mehr ausgegeben als eingenommen wurde
+        warneBeiMinus(datum);
+    }
+
+    // Feature 20: Gibt eine Warnung aus, wenn im Monat der Ausgabe die Ausgaben höher
+    // als die Einnahmen sind. Die Ausgabe bleibt trotzdem gespeichert.
+    static void warneBeiMinus(String datum) {
+        String monat = datum.substring(3); // aus "20.12.2026" wird "12.2026"
+        double saldo = summeEinnahmenImMonat(monat) - summeAusgabenImMonat(monat);
+        if (saldo < 0) {
+            System.out.println(mitFarbe("⚠ Achtung: Im Monat " + monat + " wurde " + formatiereBetrag(-saldo)
+                    + " EUR mehr ausgegeben als eingenommen.", ROT));
+        }
     }
 
     // Feature 19: Gibt eine Warnung aus, wenn im Monat der Ausgabe das Kategorie-Budget
