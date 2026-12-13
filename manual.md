@@ -130,7 +130,7 @@ Ausgaben (2):
 
 ### 4 – Nach Kategorie anzeigen (implementiert)
 
-Man wählt eine Kategorie aus; angezeigt werden nur deren Ausgaben und die Summe.
+Man wählt eine Kategorie aus; angezeigt werden nur deren Ausgaben, die Summe und das Budget der Kategorie.
 
 ```
 Deine Auswahl: 4
@@ -144,7 +144,10 @@ Kategorien:
 Nummer der Kategorie: 2
   12.11.2026 | 🎮 Freizeit     |      40,00 EUR | Kino
 1 Ausgabe(n), Summe: 40,00 EUR
+Budget für diese Kategorie: 60,00 EUR pro Monat
 ```
+
+Unter der Liste steht, ob für die Kategorie ein Budget festgelegt ist (`Budget für diese Kategorie: nein`) und wie hoch es ist.
 
 ### Kategorien mit Symbolen (implementiert)
 

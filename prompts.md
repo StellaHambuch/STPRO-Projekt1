@@ -164,3 +164,18 @@ Hier wird festgehalten, mit welchen Prompts die KI am Projekt gearbeitet hat und
 
 - Neue Spalte „Rest“ in Menü 6 für jede Kategorie und für die Gesamtsumme; neue Hilfsmethode `restText` (ohne Budget „Rest: -“, bei Überschreitung negativer Rest).
 - Kompiliert und getestet (Budget eingehalten, überschritten, kein Budget); Beschreibung von Feature 19 in `features.md` sowie `README.md` und `manual.md` angepasst.
+
+---
+
+## 13.12.2026 (9) – nachträgliche Änderung
+
+*Kleine Ergänzung nach Fertigstellung, auf eigenen Wunsch.*
+
+**Prompt:**
+
+> Zeige bitte in der Ansicht „Nach Kategorie anzeigen“ unter den Ausgaben zusätzlich an, ob für die Kategorie ein Budget festgelegt ist und wie hoch es ist.
+
+**Ergebnis:**
+
+- In `nachKategorieAnzeigen` unter der Liste die Zeile „Budget für diese Kategorie: … EUR pro Monat“ bzw. „nein“ ergänzt. Da diese Ansicht alle Monate zeigt, wird nur das Budget genannt und kein Rest berechnet.
+- Kompiliert und getestet (mit und ohne Budget); `manual.md` angepasst.

@@ -257,6 +257,14 @@ public class MoneyManager {
         } else {
             System.out.println(gefunden + " Ausgabe(n), Summe: " + formatiereBetrag(summe) + " EUR");
         }
+
+        // Budget der Kategorie anzeigen (Budgets gelten pro Monat)
+        int index = indexDerKategorie(kategorie);
+        if (kategorieBudgets[index] > 0) {
+            System.out.println("Budget für diese Kategorie: " + formatiereBetrag(kategorieBudgets[index]) + " EUR pro Monat");
+        } else {
+            System.out.println("Budget für diese Kategorie: nein");
+        }
     }
 
     // Feature 7: Fasst Einnahmen und Ausgaben eines Monats zusammen
