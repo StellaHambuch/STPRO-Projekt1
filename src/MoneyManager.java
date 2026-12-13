@@ -83,7 +83,7 @@ public class MoneyManager {
             } else if (auswahl.equals("6")) {
                 ausgabenProKategorieAnzeigen();
             } else if (auswahl.equals("7")) {
-                monatsbudgetFestlegen();
+                budgetFestlegen();
             } else if (auswahl.equals("8")) {
                 budgetverbrauchAnzeigen();
             } else if (auswahl.equals("9")) {
@@ -359,7 +359,7 @@ public class MoneyManager {
     }
 
     // Feature 10 und 18: Fragt, ob das Gesamtbudget oder das Budget einer Kategorie festgelegt wird
-    static void monatsbudgetFestlegen() {
+    static void budgetFestlegen() {
         System.out.println();
         System.out.println("--- Budget festlegen ---");
         zeigeAktuelleBudgets();

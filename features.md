@@ -1,4 +1,4 @@
-# Features 
+# Features
 
 1. [x] **Ausgabe eintragen** – Betrag, Kategorie, Datum und kurze Beschreibung einer Ausgabe eingeben.
 2. [x] **Einnahme eintragen** – Betrag, Datum und Beschreibung einer Einnahme eingeben.
@@ -10,7 +10,7 @@
 8. [x] **Ausgaben pro Kategorie zusammenfassen** – Anzeigen, wie viel im ausgewählten Monat in jeder Kategorie ausgegeben wurde.
 9. [x] **Einfache Textgrafik anzeigen** – Die Ausgaben pro Kategorie als Balken aus Zeichen wie `#` darstellen. Je länger der Balken, desto höher der Betrag.
 10. [x] **Monatsbudget festlegen** – Ein Gesamtbudget für den Monat eingeben.
-11. [x] **Budgetverbrauch anzeigen** – Berechnen und anzeigen, wie viel Prozent des Monatsbudgets bereits ausgegeben wurden und welcher Betrag noch übrig ist. Liegen die Ausgaben über dem Budget, soll das ebenfalls deutlich angezeigt werden.
+11. [x] **Budgetverbrauch anzeigen** – Berechnen und anzeigen, wie viel Prozent des Monatsbudgets bereits ausgegeben wurden und welcher Betrag noch übrig ist. Liegen die Ausgaben über dem Budget, wird das ebenfalls deutlich angezeigt.
 12. [x] **Sparziele verwalten** – In einem eigenen Bereich des Konsolenmenüs mehrere Sparziele anlegen, zum Beispiel „Auto“, „Kleidung“ oder „Urlaub“.
 13. [x] **Sparziel mit Symbol versehen** – Bei jedem Ziel einen Namen, ein Symbol, den gewünschten Zielbetrag und den bereits gesparten Betrag speichern.
 14. [x] **Gesparten Betrag aktualisieren** – Zu einem Sparziel einen weiteren Sparbetrag hinzufügen oder den bereits gesparten Betrag anpassen.
@@ -26,4 +26,4 @@ Nicht Teil der ursprünglichen Planung, nach Fertigstellung der Features 1–17 
 19. [x] **Budget in der Ausgaben-Zusammenfassung und Warnung beim Eintragen** – Bei „Ausgaben pro Kategorie“ steht für jede Kategorie und für die Gesamtsumme, ob ein Budget festgelegt ist, wie hoch es ist und wie viel davon noch übrig ist; Überschreitungen werden mit Betrag angezeigt. Auch bei „Nach Kategorie anzeigen“ steht unter der Liste, ob und welches Budget die Kategorie hat. Beim Eintragen einer Ausgabe erscheint eine Warnung, wenn dadurch ein Budget überschritten ist; die Ausgabe wird trotzdem gespeichert.
 20. [x] **Warnung bei Minus** – Beim Eintragen einer Ausgabe erscheint eine Warnung, wenn im Monat der Ausgabe mehr ausgegeben als eingenommen wurde, mit dem Betrag des Minus; die Ausgabe wird trotzdem gespeichert.
 
-Stand 11.12.2026: Alle 17 geplanten Features und die Erweiterungen (18 bis 20) sind umgesetzt. Wie sie bedient werden, steht in [manual.md](manual.md).
+Stand 13.12.2026: Alle 17 geplanten Features und die Erweiterungen (18 bis 20) sind umgesetzt. Wie sie bedient werden, steht in [manual.md](manual.md).
